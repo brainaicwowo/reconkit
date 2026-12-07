@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconkit"
+version = "0.1.0"
+description = "Modular Web Reconnaissance & OSINT Automation Tool"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml",
+    "dnspython",
+    "requests",
+    "httpx",
+    "beautifulsoup4",
+    "python-whois",
+    "ipwhois",
+    "jinja2",
+    "rich",
+    "tqdm",
+]
+
+[project.scripts]
+reconkit = "reconkit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["reconkit*"]
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

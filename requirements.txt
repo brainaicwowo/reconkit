@@ -1,0 +1,14 @@
+pyyaml
+dnspython
+requests
+httpx
+beautifulsoup4
+python-whois
+ipwhois
+jinja2
+rich
+tqdm
+pytest
+black
+flake8
+pre-commit
