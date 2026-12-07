@@ -4,7 +4,7 @@ general:
   backoff_factor: 1.5
   rate_limit: 2.0
   threads: 10
-  user_agent: "ReconKit/0.1.0 (+https://github.com/brainaicwowo/reconkit)"
+  user_agent: "ReconKit/0.2.0 (+https://github.com/brainaicwowo/reconkit)"
 
 dns:
   nameservers:
@@ -13,6 +13,9 @@ dns:
 
 ports:
   default_ports: [21, 22, 25, 53, 80, 110, 143, 443, 445, 3306, 3389, 8080, 8443]
+
+web:
+  dir_wordlist: "reconkit/wordlists/dirs.txt"
 
 api_keys:
   virustotal: ""

@@ -9,6 +9,7 @@ from reconkit.core.logger import setup_logger
 from reconkit.core.reporter import (
     print_summary_table,
     save_csv_report,
+    save_html_report,
     save_json_report,
 )
 
@@ -33,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
         "-o",
         "--out",
         default=None,
-        help="Output base filename without extension (writes <out>.json and <out>.csv)",
+        help="Output base filename without extension (writes <out>.json, <out>.csv, and <out>.html)",
     )
     parser.add_argument(
         "-c",
@@ -86,8 +87,10 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
     if args.out:
         json_path = save_json_report(report, args.out)
         csv_path = save_csv_report(report, args.out)
+        html_path = save_html_report(report, args.out)
         logger.info(f"Saved JSON report to {json_path}")
         logger.info(f"Saved CSV report to {csv_path}")
+        logger.info(f"Saved HTML report to {html_path}")
     else:
         print(json.dumps(report, indent=2))
 

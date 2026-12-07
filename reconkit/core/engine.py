@@ -4,10 +4,12 @@ from typing import Any, Dict, List, Optional, Type
 
 from reconkit.core.base_module import BaseModule
 from reconkit.core.utils import normalize_domain
+from reconkit.modules.dir_fuzz import DirFuzzModule
 from reconkit.modules.dns_info import DNSInfoModule
 from reconkit.modules.http_probe import HTTPProbeModule
 from reconkit.modules.osint.whois_emails import OSINTModule
 from reconkit.modules.port_scan import PortScanModule
+from reconkit.modules.ssl_info import SSLInfoModule
 from reconkit.modules.subdomain.bruteforce import BruteforceSubdomainModule
 from reconkit.modules.subdomain.passive import PassiveSubdomainModule
 
@@ -40,7 +42,9 @@ class ReconEngine:
             "subdomain_passive": PassiveSubdomainModule,
             "subdomain_bruteforce": BruteforceSubdomainModule,
             "port_scan": PortScanModule,
+            "ssl_info": SSLInfoModule,
             "http": HTTPProbeModule,
+            "dir_fuzz": DirFuzzModule,
             "osint": OSINTModule,
         }
 
@@ -69,7 +73,9 @@ class ReconEngine:
                 "dns": {},
                 "subdomains": [],
                 "services": [],
+                "ssl": [],
                 "http": [],
+                "directories": [],
                 "osint": {"whois": {}, "emails": []},
             },
         }
